@@ -52,32 +52,7 @@ func LimpiarRegistro() -> void:
 	ocupantesCeldas.clear()
 
 func _ready() -> void:
-
-	RegistrarEntidad(1001, Vector2i(3, 5))
-	RegistrarEntidad(1002, Vector2i(4, 5))
-
-	print("Movimiento válido: ", IntentarMoverEntidad(1001, Vector2i(3, 6)))
-	print("Posiciones: ", posicionesEntidades)
-	print("Ocupantes: ", ocupantesCeldas)
-
-	print("Destino ocupado: ", IntentarMoverEntidad(1001, Vector2i(4, 5)))
-
-	print("Entidad inexistente: ", IntentarMoverEntidad(2002, Vector2i(5, 5)))
-
-	print("Misma celda: ", IntentarMoverEntidad(1001, Vector2i(3, 6)))
-
-	print("Posiciones finales: ", posicionesEntidades)
-	print("Ocupantes finales: ", ocupantesCeldas)
-
-
-
-	RegistrarEntidad(1005, Vector2i(8, 5))
-	RegistrarEntidad(1004, Vector2i(7, 5))
-
-	LimpiarRegistro()
-
-	print("Posiciones: ", posicionesEntidades)
-	print("Ocupantes: ", ocupantesCeldas)
+	pass
 
 func ObtenerCeldaEntidad(idEntidad: int) -> Dictionary:
 
