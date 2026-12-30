@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c5mijkmh88u6x"]
+
+[ext_resource type="Texture2D" uid="uid://dxewmik71lc51" path="res://icon.svg" id="1_cnkc8"]
+[ext_resource type="Script" uid="uid://dnuur4bybckrw" path="res://Scripts/Jugador/ControladorDireccion.gd" id="2_i8vih"]
+[ext_resource type="Script" uid="uid://bcbq0vj34xjw2" path="res://Scripts/Jugador/ControladorAnimacion.gd" id="3_qgqwx"]
+
+[node name="Player" type="Node2D" unique_id=1460769851]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=48768947]
+texture = ExtResource("1_cnkc8")
+
+[node name="ControladorDireccion" type="Node" parent="." unique_id=1082980739]
+script = ExtResource("2_i8vih")
+
+[node name="ControladorMoviendo" type="Node" parent="." unique_id=97537099]
+
+[node name="ControladorAnimacion" type="Node" parent="." unique_id=309244272]
+script = ExtResource("3_qgqwx")
