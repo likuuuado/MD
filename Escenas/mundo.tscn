@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://btmauo1jqe8cr" path="res://Assets/Tiles2D/Texture/TX Tileset Grass.png" id="1_wxucn"]
 [ext_resource type="Script" uid="uid://bfpqq7veu732p" path="res://Scripts/sistema_grilla.gd" id="2_5sfon"]
+[ext_resource type="Script" uid="uid://dpib8i5ps1t8l" path="res://Scripts/RegistroEntidades.gd" id="3_bqhdr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5sfon"]
 texture = ExtResource("1_wxucn")
@@ -275,3 +276,6 @@ tile_set = SubResource("TileSet_7q244")
 
 [node name="SistemaGrilla" type="Node" parent="." unique_id=268456343]
 script = ExtResource("2_5sfon")
+
+[node name="RegistroEntidades" type="Node" parent="." unique_id=1513085907]
+script = ExtResource("3_bqhdr")
