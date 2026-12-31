@@ -1,8 +1,10 @@
 [gd_scene format=4 uid="uid://btt516awxe58m"]
 
+[ext_resource type="Script" uid="uid://cxajwr5stc5em" path="res://Scripts/mundo.gd" id="1_rxj15"]
 [ext_resource type="Texture2D" uid="uid://btmauo1jqe8cr" path="res://Assets/Tiles2D/Texture/TX Tileset Grass.png" id="1_wxucn"]
 [ext_resource type="Script" uid="uid://bfpqq7veu732p" path="res://Scripts/sistema_grilla.gd" id="2_5sfon"]
 [ext_resource type="Script" uid="uid://dpib8i5ps1t8l" path="res://Scripts/RegistroEntidades.gd" id="3_bqhdr"]
+[ext_resource type="PackedScene" uid="uid://c5mijkmh88u6x" path="res://Escenas/player.tscn" id="4_ly0wt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5sfon"]
 texture = ExtResource("1_wxucn")
@@ -267,6 +269,7 @@ texture = ExtResource("1_wxucn")
 sources/0 = SubResource("TileSetAtlasSource_5sfon")
 
 [node name="Mundo" type="Node2D" unique_id=1455171370]
+script = ExtResource("1_rxj15")
 
 [node name="Entorno" type="Node2D" parent="." unique_id=2042734562]
 
@@ -279,3 +282,10 @@ script = ExtResource("2_5sfon")
 
 [node name="RegistroEntidades" type="Node" parent="." unique_id=1513085907]
 script = ExtResource("3_bqhdr")
+
+[node name="Entidades" type="Node" parent="." unique_id=1925866533]
+
+[node name="Player" parent="Entidades" unique_id=1460769851 instance=ExtResource("4_ly0wt")]
+position = Vector2(24, 8.000002)
+scale = Vector2(0.1, 0.1)
+posicionInicial = Vector2i(0, 0)

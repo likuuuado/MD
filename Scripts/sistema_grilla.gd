@@ -1,11 +1,15 @@
+
 extends Node
+
+#region Variables
 
 @onready var nodoSuelo: TileMapLayer = $"../Entorno/Piso"
 @onready var registroEntidades = $"../RegistroEntidades"
 
-enum ResultadoMovimiento {
+enum ResultadoOperacion {
 	Exito,
 	EntidadNoRegistrada,
+	EntidadYaRegistrada,
 	CeldaFueraDelMapa,
 	TerrenoNoTransitable,
 	CeldaOcupada
@@ -14,18 +18,19 @@ enum ResultadoMovimiento {
 var limitesMapa: Rect2i
 var celdasTransitables: Dictionary = {}
 
+#endregion
+
 func _ready() -> void:
 	limitesMapa = nodoSuelo.get_used_rect()
 
 	for posicionCelda in nodoSuelo.get_used_cells():
 		celdasTransitables[posicionCelda] = true
 
-	print("Límites del mapa: ", limitesMapa)
-	print("Cantidad de celdas transitables: ", celdasTransitables.size())
-
-	var celdas = nodoSuelo.get_used_cells()
 
 
+
+
+#region Celdas
 
 func EstaDentroDelMapa(posicionCelda: Vector2i) -> bool:
 	return limitesMapa.has_point(posicionCelda)
@@ -42,27 +47,67 @@ func ObtenerPosicionMundo(posicionCelda: Vector2i) -> Vector2:
 func ObtenerCeldaDesdePosicion(posicionMundo: Vector2) -> Vector2i:
 	return nodoSuelo.local_to_map(nodoSuelo.to_local(posicionMundo))
 
-func IntentarMoverEntidad(idEntidad: int, destino: Vector2i) -> ResultadoMovimiento:
+#endregion
 
-	if not registroEntidades.EstaEntidadRegistrada(idEntidad):
-		return ResultadoMovimiento.EntidadNoRegistrada
+#region Entidades
 
-	if not EstaDentroDelMapa(destino):
-		return ResultadoMovimiento.CeldaFueraDelMapa
+func IntentarRegistrarEntidad(
+	idEntidad: int,
+	posicionInicial: Vector2i
+) -> ResultadoOperacion:
 
-	if not EsTransitable(destino):
-		return ResultadoMovimiento.TerrenoNoTransitable
+	if registroEntidades.EstaEntidadRegistrada(idEntidad):
+		return ResultadoOperacion.EntidadYaRegistrada
 
-	var resultadoRegistro = registroEntidades.IntentarMoverEntidad(idEntidad, destino)
+	if not EstaDentroDelMapa(posicionInicial):
+		return ResultadoOperacion.CeldaFueraDelMapa
+
+	if not EsTransitable(posicionInicial):
+		return ResultadoOperacion.TerrenoNoTransitable
+
+	var resultadoRegistro = registroEntidades.RegistrarEntidad(
+		idEntidad,
+		posicionInicial
+	)
 
 	match resultadoRegistro:
 		registroEntidades.ResultadoRegistro.Exito:
-			return ResultadoMovimiento.Exito
-
-		registroEntidades.ResultadoRegistro.EntidadNoRegistrada:
-			return ResultadoMovimiento.EntidadNoRegistrada
-
+			return ResultadoOperacion.Exito
+		registroEntidades.ResultadoRegistro.EntidadYaRegistrada:
+			return ResultadoOperacion.EntidadYaRegistrada
 		registroEntidades.ResultadoRegistro.CeldaOcupada:
-			return ResultadoMovimiento.CeldaOcupada
+			return ResultadoOperacion.CeldaOcupada
 
-	return ResultadoMovimiento.CeldaOcupada
+	return ResultadoOperacion.CeldaOcupada
+
+
+func IntentarMoverEntidad(
+	idEntidad: int,
+	destino: Vector2i
+) -> ResultadoOperacion:
+
+	if not registroEntidades.EstaEntidadRegistrada(idEntidad):
+		return ResultadoOperacion.EntidadNoRegistrada
+
+	if not EstaDentroDelMapa(destino):
+		return ResultadoOperacion.CeldaFueraDelMapa
+
+	if not EsTransitable(destino):
+		return ResultadoOperacion.TerrenoNoTransitable
+
+	var resultadoRegistro = registroEntidades.IntentarMoverEntidad(
+		idEntidad,
+		destino
+	)
+
+	match resultadoRegistro:
+		registroEntidades.ResultadoRegistro.Exito:
+			return ResultadoOperacion.Exito
+		registroEntidades.ResultadoRegistro.EntidadNoRegistrada:
+			return ResultadoOperacion.EntidadNoRegistrada
+		registroEntidades.ResultadoRegistro.CeldaOcupada:
+			return ResultadoOperacion.CeldaOcupada
+
+	return ResultadoOperacion.CeldaOcupada
+
+#endregion
